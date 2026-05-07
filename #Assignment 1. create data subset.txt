@@ -1,0 +1,39 @@
+#Assignment 1. Perform the following operations using Python on the Facebook metrics data sets
+# a. Create data subsets
+# b. Merge Data
+# c. Sort Data
+# d. Transposing Data
+# e. Shape and reshape Data
+#
+# Download Dataset (Facebook metrics) : from following link
+# https://www.kaggle.com/datasets/masoodanzar/facebook-metrics
+import pandas as pd
+import numpy as np
+df = pd.read_csv('/home/mangal/Downloads/dataset_Facebook.csv', sep = ";")
+df.head()
+# ### a. Create data subsets
+subset1 = df.loc[df["Type"] == "Photo"]
+subset1.to_csv('/home/mangal/Downloads/photo_data.csv')
+#create subsets by selecting specific rows based on position
+temp = df.iloc[10:25]
+print(temp)
+# create subsets by selecting specific columns and specific rows
+df1 = df[['Type', 'Category', 'comment']].loc[4:17]
+df2 = df[['Type', 'Category', 'Paid']].loc[24:30]
+df3 = df[['Type', 'Category', 'Paid']].loc[31:35]
+print("\n", "DF 1 ", df1, "\n")
+print("\n", "DF 2 ", df2, "\n")
+print("\n", "DF 3 ", df3, "\n")
+# ### b. Merge Data
+# Merge refers to combining subsets of data
+pd.concat([df1, df2, df3])
+# ### c. Sort Data
+df.sort_values(['Category', 'Paid'], ascending=False)
+# ### d. Transposing Data
+df.transpose() # or simply df.T
+# ### e. Shape and reshape Data
+df_melted = df1.melt (id_vars = None , value_vars = None , ignore_index = False )
+print(df_melted)
+# pivot
+df_pivoted = df_melted.pivot( columns = 'variable',values = 'value')
+print( df_pivoted)

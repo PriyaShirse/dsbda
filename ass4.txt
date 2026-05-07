@@ -1,0 +1,72 @@
+import pandas as pd
+import numpy as np
+df=pd.read_csv("/home/mangal/Downloads/heart.csv") # use your path
+df.shape
+df.columns
+df.dtypes
+df.info()
+df.describe()
+df.isnull().sum()
+# no null values
+df.duplicated().any().sum()
+df.drop_duplicates(inplace=True)
+df.shape
+df.duplicated().sum() #chec duplicates have been removed
+# Heatmaps in Seaborn can be plotted by using the seaborn.heatmap()method.
+import matplotlib.pyplot as plt
+import seaborn as sns
+plt.figure(figsize=(15,6)) # try (15 , 10)
+sns.heatmap(df.corr(),annot=True)
+#sns.heatmap(df.corr(),annot=True,linewidths=0.5,fmt= ".2f",cmap="YlGnBu");
+plt.title('Degree of Correlation of variables in the dataset')
+# here , we can see that the 'cp','thalach','slope' columns show a strong positive correlation with the
+#target variable which means that the type of chest plain (cp)
+# #### Discrete variable : use seaborn.countplot() or histplot()
+# #### Distribution of target variable using seaborn.countplot()
+# Countplot
+sns.countplot(x='target',data=df)
+plt.xticks([0,1],['less chance','more chance'])
+plt.title('Chances of heart disease')
+plt.figure(figsize=(15,6))
+df['target'].value_counts(normalize=True)
+sns.countplot(x='sex',data=df )
+plt.title('Number of males and females')
+plt.xticks([0,1] , ['females','males'])
+plt.show()
+sns.countplot(x='sex',data=df, hue ='target' )
+plt.title('chances of heart disease by gender')
+plt.xticks([0,1] ,['females','males'])
+plt.legend(labels=['less chance','high chance'])
+sns.histplot(df['cp'])
+plt.xticks([0,1,2,3],["typical angina","atypical angina","non-anginal pain","asymptomatic"])
+plt.xticks(rotation=70)
+plt.figure(figsize=(10,7))
+plt.show()
+list1 = list(df['cp'].value_counts(normalize=True))
+list1
+plt.pie(list1,labels=["typical angina","non-anginal", "atypical angina", "asymptomatic"],
+startangle=180, shadow=True, autopct='%1.1f%%')
+plt.show()
+# ### Distribution of the chest pain distribution as per the target variable
+sns.countplot(x='cp',hue='target',data=df)
+# formatting the plot
+plt.title('Relation between types of chest pain and number of people having high or low chances of
+heart attack')
+plt.xticks([0,1,2,3],["typical angina","atypical angina","non-anginal pain","asymptomatic"])
+plt.legend(labels=['low chance','high chance'])
+sns.countplot(x='fbs' , hue='target',data=df)
+plt.legend(labels=['low chance','high chance'])
+# There aare a large number of people who are not diabetic but have high chances of heart attack as
+#compared to people who are diabetic , in this dataset.
+df['fbs'].value_counts(normalize=True)
+# around 85% of the people are non- diabetic and only 14 % of the people are diabetic.
+## ***Visualisation of resting blood pressure in males and females***
+g= sns.FacetGrid(df,hue="sex",aspect=4)
+g.map(sns.kdeplot,'trestbps',shade=True)
+plt.xlabel("resting blood pressure")
+plt.legend(labels=["female","male"])
+## ***Visualisation of serrum cholestrol in males and females***
+chol= sns.FacetGrid(df,hue="sex",aspect=4)
+chol.map(sns.kdeplot,'chol',shade=True)
+plt.xlabel("serum cholestrol")
+plt.legend(labels=["female","male"])
